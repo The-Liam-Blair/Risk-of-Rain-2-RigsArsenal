@@ -55,7 +55,7 @@ namespace RigsArsenal.Items
                 && self.skillLocator.utility.hasExecutedSuccessfully
                 && self.skillLocator.FindSkillSlot(skill) == SkillSlot.Utility)
                 {
-                    var count = self.inventory.GetItemCount(itemDef);
+                    var count = self.inventory.GetItemCountEffective(itemDef);
                     if (count > 0)
                     {
                         var finalBarrierValue = barrierAmount.Value * count; // 35 (Base) barrier per stack.

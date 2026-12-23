@@ -60,7 +60,7 @@ namespace RigsArsenal.Items.VoidItems
                 var attacker = attackerObj.GetComponent<CharacterBody>();
                 if (!attacker.inventory) { return; }
 
-                var count = attacker.inventory.GetItemCount(itemDef);
+                var count = attacker.inventory.GetItemCountEffective(itemDef);
 
                 // Apply perforate (wounded) debuff to the victim if the attack was a crit and the attacker has the item.
                 if (count > 0 && damageReport.damageInfo.crit)
@@ -79,7 +79,7 @@ namespace RigsArsenal.Items.VoidItems
             {
                 if (!self || !self.inventory || !self.isPlayerControlled) { return; }
 
-                if(self.inventory.GetItemCount(itemDef) > 0)
+                if(self.inventory.GetItemCountEffective(itemDef) > 0)
                 {
                     args.critAdd += 5f;
                 }

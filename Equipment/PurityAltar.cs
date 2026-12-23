@@ -48,7 +48,7 @@ namespace RigsArsenal.Equipments
             foreach (Tuple<ItemDef, ItemDef> item in validItems)
             {
                 // If the player has a valid item that can be restored or cleansed...
-                if (slot.characterBody.inventory.GetItemCount(item.Item1) > 0)
+                if (slot.characterBody.inventory.GetItemCountEffective(item.Item1) > 0)
                 {
                     // Dios Best Fried or its void counterpart: Tier 3 (Legendary) sacrifice. Otherwise, Tier 1 (Common).
                     ItemTier sacrificeTier;
@@ -68,7 +68,7 @@ namespace RigsArsenal.Equipments
                     if (!DestroyRandomItem(sacrificeTier, slot.characterBody)) { continue; }
 
                     // Remove the consumed item.
-                    slot.characterBody.inventory.RemoveItem(item.Item1, 1);
+                    slot.characterBody.inventory.RemoveItemPermanent(item.Item1.itemIndex, 1);
 
                     // (Don't give a restored item if a tonic affliction stack was removed as it has no item counterpart).
                     if(item.Item1.itemIndex == ItemCatalog.FindItemIndex("TonicAffliction"))
@@ -77,7 +77,7 @@ namespace RigsArsenal.Equipments
                     }
 
                     // Give the player the restored item.
-                    slot.characterBody.inventory.GiveItem(item.Item2.itemIndex, 1);
+                    slot.characterBody.inventory.GiveItemPermanent(item.Item2.itemIndex, 1);
 
                     // Broadcast to the player the item they restored, with the message being the opposite of the broken item message
                     // (Broken item icon transformed into normal item icon counterpart).
@@ -118,7 +118,7 @@ namespace RigsArsenal.Equipments
 
             // Destroy a single valid item randomly.
             var deadItem = ValidItems[UnityEngine.Random.Range(0, ValidItems.Count)];
-            self.inventory.RemoveItem(deadItem, 1);
+            self.inventory.RemoveItemPermanent(deadItem, 1);
 
             // Modifying the item conversion notification, indicate to the player what item was destroyed, with additional flavour text.
             var consumeItem = ItemList.Find(x => x.NameToken == "PURITYALTARCONSUME").itemDef;

@@ -53,7 +53,7 @@ namespace RigsArsenal.Items
                 if (damageReport.damageInfo.damageType == DamageType.OutOfBounds
                     || damageReport.damageInfo.damageType == DamageType.FallDamage) { return; }
 
-                var count = body.inventory.GetItemCount(itemDef);
+                var count = body.inventory.GetItemCountEffective(itemDef);
                 if (count <= 0) { return; }
 
                 // 3 second duration (base).
@@ -71,7 +71,7 @@ namespace RigsArsenal.Items
             // If the entity has at least 1 stack of this item, they passively gain 20 armour.
             R2API.RecalculateStatsAPI.GetStatCoefficients += (self, args) =>
             {
-                if (self && self.inventory && self.inventory.GetItemCount(itemDef) > 0)
+                if (self && self.inventory && self.inventory.GetItemCountEffective(itemDef) > 0)
                 {
                     args.armorAdd += 20;
                 }

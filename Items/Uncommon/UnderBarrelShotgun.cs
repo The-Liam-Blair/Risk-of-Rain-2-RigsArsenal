@@ -104,7 +104,7 @@ namespace RigsArsenal.Items
 
                 if (!victim || !attacker || !attacker.healthComponent || !victim.healthComponent || !attacker.inventory) { return; }
 
-                var count = attacker.inventory.GetItemCount(itemDef);
+                var count = attacker.inventory.GetItemCountEffective(itemDef);
                 if (count <= 0) { return; }
 
                 // Only triggers against entities 35 metres away or less (At base values).
@@ -160,7 +160,7 @@ namespace RigsArsenal.Items
                 orig(self);
 
                 if (!RigsArsenal.EnableShotgunMarker.Value || !self.isPlayerControlled || !self.inventory
-                    || self.inventory.GetItemCount(itemDef) <= 0) 
+                    || self.inventory.GetItemCountEffective(itemDef) <= 0) 
                 {
                     if(rangeIndicator) {  GameObject.Destroy(rangeIndicator); rangeIndicator = null; }
                     return; 

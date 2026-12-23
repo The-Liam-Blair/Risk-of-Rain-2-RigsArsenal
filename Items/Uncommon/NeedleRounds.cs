@@ -43,10 +43,10 @@ namespace RigsArsenal.Items
         {
             R2API.RecalculateStatsAPI.GetStatCoefficients += (self, args) =>
             {
-                if(!self || !self.inventory || self.inventory.GetItemCount(itemDef) <= 0) { return; }
+                if(!self || !self.inventory || self.inventory.GetItemCountEffective(itemDef) <= 0) { return; }
 
-                args.critAdd += critChanceGain.Value * self.inventory.GetItemCount(itemDef);
-                args.critDamageMultAdd += critDamageGain.Value * self.inventory.GetItemCount(itemDef);
+                args.critAdd += critChanceGain.Value * self.inventory.GetItemCountEffective(itemDef);
+                args.critDamageMultAdd += critDamageGain.Value * self.inventory.GetItemCountEffective(itemDef);
             };
         }
 

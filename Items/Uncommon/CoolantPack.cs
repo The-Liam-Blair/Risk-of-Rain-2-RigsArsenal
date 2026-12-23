@@ -57,7 +57,7 @@ namespace RigsArsenal.Items
             var body = __instance.body;
             if (!body || !body.inventory) { return true; }
 
-            var count = body.inventory.GetItemCount(staticItemDef);
+            var count = body.inventory.GetItemCountEffective(staticItemDef);
 
             if (damageInfo.damageType == DamageType.DoT && count > 0)
             {

@@ -62,7 +62,7 @@ namespace RigsArsenal.Items
 
                 if (!attacker.inventory) { return; }
 
-                var count = attacker.inventory.GetItemCount(itemDef);
+                var count = attacker.inventory.GetItemCountEffective(itemDef);
                 if (count <= 0) { return; }
 
                 var procCoefficient = damageInfo.procCoefficient;

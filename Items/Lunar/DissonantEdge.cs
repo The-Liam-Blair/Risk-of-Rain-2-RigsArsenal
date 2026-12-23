@@ -73,7 +73,7 @@ namespace RigsArsenal.Items
                 return true;
             }
 
-            var count = attacker.inventory.GetItemCount(staticItemDef);
+            var count = attacker.inventory.GetItemCountEffective(staticItemDef);
             if (count <= 0)
             {
                 return true;

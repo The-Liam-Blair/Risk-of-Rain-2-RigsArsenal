@@ -30,7 +30,7 @@ namespace RigsArsenal.Buffs
                 if(!itemDef || !self || !self.inventory) { return; }
                 if(!self.HasBuff(buffDef)) {  return; }
 
-                var count = self.inventory.GetItemCount(itemDef);
+                var count = self.inventory.GetItemCountEffective(itemDef);
 
                 if (count > 0)
                 {

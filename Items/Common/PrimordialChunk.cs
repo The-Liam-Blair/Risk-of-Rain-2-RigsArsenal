@@ -60,12 +60,18 @@ namespace RigsArsenal.Items
                 // For each player..
                 foreach (var player in playerTeam)
                 {
+                    Debug.Log(player.name + " " + playerTeam.Count); // todo: confirm if other non-player entities on the playeer
+                    // team is erronously being included in the playerTeam collection. If so, filter out non-player entities.
+                    if (!player || !player.body || !player.body.inventory) { continue; }
+
                     // If a player is within the charging radius of the teleporter...
                     if (HoldoutZoneController.IsBodyInChargingRadius(self, self.transform.position, self.currentRadius * self.currentRadius, player.body))
                     {
-                        // Give them the item's buff if they don't have it.
-                        var itemCount = player.body.inventory.GetItemCount(itemDef);
+                        var itemCount = player.body.inventory.GetItemCountEffective(itemDef);
 
+                        if (itemCount <= 0) { continue; }
+
+                        // Give them the item's buff if they don't have it.
                         if (!player.body.HasBuff(ItemBuffDef))
                         {
                             player.body.AddTimedBuff(ItemBuffDef, buffDuration.Value, itemCount * maxBuffStacks.Value);

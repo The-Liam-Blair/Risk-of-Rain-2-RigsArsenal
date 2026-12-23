@@ -51,7 +51,7 @@ namespace RigsArsenal.Items
 
                 if (victim == null || player == null || player.inventory == null || !player.isPlayerControlled) { return; }
 
-                var count = player.inventory.GetItemCount(itemDef);
+                var count = player.inventory.GetItemCountEffective(itemDef);
 
                 if (count <= 0) { return; }
 

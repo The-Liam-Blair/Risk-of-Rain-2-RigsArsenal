@@ -82,7 +82,7 @@ namespace RigsArsenal.Items
             {
                 orig(self);
 
-                var count = self.inventory.GetItemCount(itemDef);
+                var count = self.inventory.GetItemCountEffective(itemDef);
 
                 if(count <= 0 && self.master.GetComponent<DroneTimers>())
                 {
@@ -102,7 +102,7 @@ namespace RigsArsenal.Items
             {
                 if (!player.master || !player.master.inventory || !player.body) { continue; }
 
-                var count = player.master.inventory.GetItemCount(itemDef);
+                var count = player.master.inventory.GetItemCountEffective(itemDef);
 
                 if (count > 0)
                 {

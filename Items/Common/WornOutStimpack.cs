@@ -50,7 +50,7 @@ namespace RigsArsenal.Items
                 var self = damageReport.victimBody;
                 if (!self || !self.inventory) { return; }
 
-                var count = self.inventory.GetItemCount(itemDef);
+                var count = self.inventory.GetItemCountEffective(itemDef);
                 if (count <= 0) { return; }
 
                 if (self.healthComponent.health >= self.healthComponent.fullHealth * 0.5f) { return; }
@@ -76,7 +76,7 @@ namespace RigsArsenal.Items
                 var body = self.body;
                 if (!body || !body.inventory) { return orig(self, amount, mask, regen); }
 
-                var count = body.inventory.GetItemCount(itemDef);
+                var count = body.inventory.GetItemCountEffective(itemDef);
                 if (count <= 0) { return orig(self, amount, mask, regen); }
 
                 if (body.healthComponent.health >= body.healthComponent.fullHealth * 0.5f) { return orig(self, amount, mask, regen); }
@@ -100,7 +100,7 @@ namespace RigsArsenal.Items
             {
                 if (!self || !self.inventory) { return; }
 
-                var count = self.inventory.GetItemCount(itemDef);
+                var count = self.inventory.GetItemCountEffective(itemDef);
                 if (count <= 0) { return; }
 
                 float moveBuff = movementBonus.Value * count;
